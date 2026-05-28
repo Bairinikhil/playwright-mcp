@@ -6,6 +6,14 @@
 Playwright test suite as tools — so AI agents like Claude Code, Cursor, and
 Windsurf can run tests, inspect failures, and manage your suite programmatically.
 
+ This MCP server works in any MCP client (Claude Desktop, Cursor, Windsurf, any future AI tool) without needing
+  terminal access, just by exposing clean tools
+
+  So your MCP server is more useful when:
+  1. The AI client doesn't have terminal/bash access (like Claude Desktop app — it has no terminal, codex etc only MCP tools)
+  2. You want a clean, portable interface that works across any AI tool
+  3. You're building something where other developers plug in their own Playwright projects and the AI runs their tests
+
 ## Install
 
 ```bash
