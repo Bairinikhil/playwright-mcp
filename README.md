@@ -3,7 +3,7 @@
 > Let AI agents run and manage your Playwright tests
 
 `playwright-mcp` is an MCP (Model Context Protocol) server that exposes your
-Playwright test suite as tools — so AI agents like Claude Code, Cursor, and
+Playwright test suite as tools, so AI agents like Claude Code, Cursor, and
 Windsurf can run tests, inspect failures, and manage your suite programmatically.
 
  This MCP server works in any MCP client (Claude Desktop, Cursor, Windsurf, any future AI tool) without needing
