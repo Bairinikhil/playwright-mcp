@@ -1,3 +1,5 @@
+<img width="1440" height="1040" alt="image" src="https://github.com/user-attachments/assets/2bb117c0-02eb-49f0-bbc3-106c808f877b" />
+
 # playwright-mcp
 
 > Let AI agents run and manage your Playwright tests
