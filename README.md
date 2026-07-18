@@ -1,30 +1,38 @@
-<img width="1440" height="1040" alt="image" src="https://github.com/user-attachments/assets/2bb117c0-02eb-49f0-bbc3-106c808f877b" />
+# Playwright MCP
 
-# playwright-mcp
+A TypeScript MCP server that gives AI agents a structured interface for running and inspecting Playwright test suites.
 
-> Let AI agents run and manage your Playwright tests
+Instead of relying on unrestricted terminal access, an MCP-compatible client can invoke focused tools to run tests, discover test files, inspect failures, and summarize results.
 
-`playwright-mcp` is an MCP (Model Context Protocol) server that exposes your
-Playwright test suite as tools, so AI agents like Claude Code, Cursor, and
-Windsurf can run tests, inspect failures, and manage your suite programmatically.
+## Capabilities
 
- This MCP server works in any MCP client (Claude Desktop, Cursor, Windsurf, any future AI tool) without needing
-  terminal access, just by exposing clean tools
+| Tool | Purpose |
+| --- | --- |
+| `run_tests` | Run an entire Playwright suite or a selected file/project |
+| `list_tests` | Discover Playwright test files in a project |
+| `get_results` | Summarize the latest JSON test report |
+| `inspect_failure` | Rerun or inspect a failing test by name/pattern |
+| `get_coverage` | Summarize available coverage output |
 
-  So your MCP server is more useful when:
-  1. The AI client doesn't have terminal/bash access (like Claude Desktop app — it has no terminal, codex etc only MCP tools)
-  2. You want a clean, portable interface that works across any AI tool
-  3. You're building something where other developers plug in their own Playwright projects and the AI runs their tests
+## Requirements
 
-## Install
+- Node.js 18+
+- An existing project with `@playwright/test`
+- An MCP-compatible client such as Claude Desktop, Cursor, or Windsurf
+
+## Build from source
 
 ```bash
-npm install -g playwright-mcp
+git clone https://github.com/Bairinikhil/playwright-mcp.git
+cd playwright-mcp
+npm install
+npm run build
+npm link
 ```
 
-## Setup with Claude Code
+After `npm link`, the `playwright-mcp` command is available locally.
 
-Add to your `claude_desktop_config.json`:
+## Configure an MCP client
 
 ```json
 {
@@ -37,50 +45,30 @@ Add to your `claude_desktop_config.json`:
 }
 ```
 
-## Setup with Cursor
+Run the MCP client from, or point it at, a repository containing a Playwright test suite.
 
-Add to your `.cursor/mcp.json`:
+## Example prompts
 
-```json
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "playwright-mcp"
-    }
-  }
-}
+- “Run the authentication tests and summarize any failures.”
+- “List all Playwright test files in this project.”
+- “Inspect the failing login test and show the useful error details.”
+- “Summarize the most recent Playwright JSON report.”
+
+## Development
+
+```bash
+npm run build
+npm run dev
 ```
 
-## Tools
+## Roadmap
 
-| Tool | Description |
-|------|-------------|
-| `run_tests` | Run all tests or a specific file |
-| `list_tests` | List all test files in your project |
-| `get_results` | Get pass/fail summary of last run |
-| `inspect_failure` | Deep dive into a specific failing test |
-| `get_coverage` | Get coverage summary |
-
-## Example Usage
-
-Once connected, ask your AI agent:
-
-- *"Run all the tests and tell me what's failing"*
-- *"List all test files in the project"*
-- *"Inspect the failure in the login test"*
-- *"Run only the auth tests"*
-
-## Why playwright-mcp?
-
-AI agents write code — but they had no way to verify it. `playwright-mcp`
-closes that loop. Your agent can now run tests, see failures, and fix them
-in the same flow.
-
-## Requirements
-
-- Node.js 18+
-- Playwright installed in your project (`npm install @playwright/test`)
+- Add unit and integration tests for each MCP tool
+- Add a sample Playwright fixture project
+- Improve path validation and process safety
+- Publish versioned releases with installation instructions
 
 ## License
 
 MIT
+
